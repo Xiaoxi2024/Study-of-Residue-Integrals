@@ -1,0 +1,525 @@
+\documentclass{article}
+
+\usepackage{amsmath}
+\usepackage{amssymb}
+\usepackage{xcolor}
+
+\setlength{\emergencystretch}{2em}
+
+\title{Dive into the Application of AI in Mathematics\\Learning}
+\author{Chenxi Yao}
+\date{December 2024}
+
+\newcommand{\step}[1]{\subsection*{#1}}
+
+\begin{document}
+
+\maketitle
+
+\section{Introduction}
+
+Let us begin with an integral:
+\[
+    \int_0^\infty \frac{\sin x}{x}\,dx
+\]
+
+\step{Step 1: Construct a closed contour $\gamma$}
+
+Considering the function $f(z)=\dfrac{e^{iz}}{z}$, which is analytic except at $z=0$.
+
+Now, define the contour $\gamma$ consisting of four parts:
+\begin{align*}
+    \gamma_1(t)&=t,       & r&\le t\le R,\\
+    \gamma_2(t)&=Re^{it}, & 0&\le t\le\pi,\\
+    \gamma_3(t)&=t,       & -R&\le t\le-r,\\
+    \gamma_4(t)&=re^{-it},& -\pi&\le t\le0.
+\end{align*}
+
+\step{Step 2: Simplify the integral}
+
+By Cauchy-Goursat theorem, we have:
+\[
+    \oint_\gamma f(z)\,dz
+    =\int_{\gamma_1}f(z)\,dz+\int_{\gamma_2}f(z)\,dz
+    +\int_{\gamma_3}f(z)\,dz+\int_{\gamma_4}f(z)\,dz=0.
+\]
+
+Thus,
+\[
+\begin{aligned}
+0={}&\int_r^R\frac{e^{it}}{t}\,dt
++\int_0^\pi\frac{e^{iRe^{it}}}{Re^{it}}\,iRe^{it}\,dt
++\int_{-R}^{-r}\frac{e^{it}}{t}\,dt\\
+&-\int_{-\pi}^0\frac{e^{ire^{-it}}}{re^{-it}}\,ire^{-it}\,dt.
+\end{aligned}
+\]
+
+Simplifying the integrals:
+\[
+    0=2i\int_r^R\frac{\sin t}{t}\,dt
+    +i\int_0^\pi e^{iRe^{it}}\,dt
+    -i\int_{-\pi}^0e^{ire^{-it}}\,dt.
+\]
+
+\newpage
+
+\step{Step 3: Study the contribution of each part to the overall integral}
+
+As $r\to0$ and $R\to\infty$, we have:
+\[
+    \int_r^R\frac{\sin t}{t}\,dt=\int_0^\infty\frac{\sin t}{t}\,dt
+\]
+and
+\[
+    i\int_{-\pi}^{0}e^{ire^{-it}}\,dt
+    \to i\int_{-\pi}^{0}e^0\,dt=\pi i.
+\]
+
+Meanwhile, as $R\to\infty$, we focus on its modulus:
+\[
+    \left|\int_0^\pi e^{iRe^{it}}\,dt\right|
+    \le\int_0^\pi\left|e^{iRe^{it}}\right|\,dt
+    =\int_0^\pi e^{-R\sin t}\,dt.
+\]
+
+Since $e^{-R\sin t}\to0$ as $R\to\infty$, this integral tends to 0.
+
+\step{Step 4: Obtain the answer}
+
+Therefore, we have:
+\[
+    0=2i\int_0^\infty\frac{\sin t}{t}\,dt+0-\pi i.
+\]
+
+Finally, solving for the integral:
+\[
+    \int_0^\infty\frac{\sin t}{t}\,dt=\frac{\pi}{2}.
+\]
+
+\vspace{1.5em}
+
+Next, let's focus on the following integral:
+\[
+    \int_0^\infty\left(\frac{\sin x}{x}\right)^2dx
+\]
+
+\step{Step 1: Construct a closed contour $C$}
+
+Similarly, We still start the solution by considering the complex function:
+\[
+    f(z)=\frac{e^{2zi}-1-2zi}{z^2}
+\]
+and the contour $C=L+\gamma$,
+\begin{align*}
+    L(t)&=t,      & -R&\le t\le R,\\
+    \gamma(t)&=Re^{it}, & 0&\le t\le\pi.
+\end{align*}
+
+By Cauchy-Goursat theorem:
+
+\newpage
+
+\[
+    \int_C f(z)\,dz=\int_L f(z)\,dz+\int_\gamma f(z)\,dz=0.
+\]
+
+\step{Step 2: Break down $L$ into two parts}
+
+We split the integral of the real axis into two parts: the positive and negative
+real axes:
+\[
+    \int_{-R}^{R}f(z)\,dz=\int_{-R}^{0}f(z)\,dz+\int_0^R f(z)\,dt.
+\]
+
+The integral on the negative real axis is:
+\[
+    \int_{-R}^{0}f(z)\,dz
+    =\int_{-R}^{0}\frac{e^{2ti}-1-2ti}{t^2}\,dt
+    =\int_0^R\frac{e^{-2si}-1+2si}{s^2}\,ds.
+\]
+
+Here we use $s=-t$
+
+Thus, we change s back to t and obtain the total integral along $L$ is:
+\[
+\begin{aligned}
+    \int_L f(z)\,dz
+    &=\int_0^R\frac{e^{2ti}+e^{-2ti}-2}{t^2}\,dz\\
+    &=\int_0^R\frac{2\cos(2t)-2}{t^2}\,dz
+      =-4\int_0^R\frac{(\sin t)^2}{t^2}\,dz.
+\end{aligned}
+\]
+
+\step{Step 3: Analyze $\gamma$ by checking its modulus}
+
+Now, we analyze the contribution from $\gamma$:
+\[
+\begin{aligned}
+    \int_\gamma f(z)\,dz
+    &=\int_0^\pi\frac{e^{2Rie^{it}}-1-2Rie^{it}}{R^2e^{2it}}
+      \cdot Rie^{it}\,dt\\
+    &=\int_0^\pi\frac{e^{2Rie^{it}}}{Re^{it}}\,dt
+      +\int_0^\pi\frac{-1-2Rie^{it}}{Re^{it}}\,dt\\
+    &=\int_0^\pi\frac{e^{-2R\sin t+2R\cos t\cdot i}}{Re^{it}}\,dt
+      +\int_0^\pi\frac{-1-2Rie^{it}}{Re^{it}}\,dt.
+\end{aligned}
+\]
+
+And we could see the modulus of the first term:
+\[
+\left|\int_0^\pi\frac{e^{-2R\sin t+2R\cos t\cdot i}}{Re^{it}}\,dt\right|
+\le\int_0^\pi\frac{e^{-2R\sin t}}{Re^{it}}\,dt
+\le\int_0^\pi\frac{1}{R}\,dt\to0
+\quad\text{as }R\to\infty.
+\]
+
+The second term tends to $2\pi$ as $R\to\infty$:
+\[
+    \int_0^\pi\frac{-1-2Rie^{it}}{Re^{it}}\,dt
+    =\frac1R\int_0^\pi-i\cdot e^{-ti}\,dt
+    +2\int_0^\pi dt=0+2\pi=2\pi.
+\]
+
+\step{Step 4: Obtain the answer}
+
+\newpage
+
+Taking the limit as $R\to\infty$, we obtain:
+\[
+    0=-4\int_0^\infty\frac{(\sin t)^2}{t^2}\,dz+2\pi.
+\]
+
+Therefore,
+\[
+    \int_0^\infty\frac{(\sin t)^2}{t^2}\,dz=\frac{\pi}{2}.
+\]
+
+These two integrals give us two interesting facts:
+
+Firstly, we try to construct a function containing the exponential function
+so that we could make the integral of real line as a similar form of the integral
+we want to obtain.
+
+Secondly, we found that these two integrals approach to the same result: $\pi/2$
+
+So, we could guess:
+\[
+    \int_0^\infty\frac{(\sin t)^3}{t^3}\,dz=\frac{\pi}{2}.
+\]
+
+\section{Explore------to find a proper function for cubic power term}
+
+To begin with, I tried to throw this problem entirely by asking:
+
+``To evaluate the integral of $\frac{\sin x}{x}$ from 0 to infinity, we construct the function
+\[
+    f(z)=\frac{e^{iz}}{z},
+\]
+which is analytic except at $z=0$. This allows us to express the integral on
+the real axis in terms of $\frac{\sin x}{x}$ using Euler's formula. Similarly, to evaluate the
+integral of $\frac{\sin x}{x^2}$ from 0 to infinity, we construct the function
+\[
+    f(z)=\frac{e^{2zi}-1-2zi}{z^2},
+\]
+which allows us to express the integral on the real axis in terms of
+$\left(\frac{\sin x}{x}\right)^2$.
+
+Now, if we wish to evaluate the integral of $\frac{\sin x}{x^3}$ from 0 to infinity, how should
+we construct the function?''
+
+\newpage
+
+the following is the answer it provides to me:
+
+{\color{blue}
+``To evaluate the integral of $\dfrac{(\sin x)^3}{x^3}$ from 0 to $\infty$, we can follow a similar
+approach as before. In this case, we need to construct a complex function such
+that the integral on the real axis can be expressed in terms of $\dfrac{(\sin x)^3}{x^3}$. One
+possible choice is:
+\[
+    f(z)=\frac{e^{3zi}-3e^{zi}+3zi-z^3}{z^3}
+\]
+''
+}
+
+It seems correct at the first glance. However, if we check it on $-R$ to $R$,
+\[
+\begin{aligned}
+&\int_{-R}^{R}\frac{e^{3zi}-3e^{zi}+3zi-z^3}{z^3}\,dz\\
+&=\int_0^R\frac{e^{3zi}-3e^{zi}+3zi-z^3}{z^3}\,dz
+ +\int_{-R}^0\frac{e^{3zi}-3e^{zi}+3zi-z^3}{z^3}\,dz\\
+&=\int_0^R\frac{e^{3ti}-3e^{ti}+3ti-t^3}{t^3}\,dt
+ +\int_R^0\frac{e^{-3si}-3e^{-si}-3si+s^3}{-s^3}\cdot(-1)\,ds\\
+&=\int_0^R\frac{e^{3ti}-3e^{ti}+3ti-t^3}{t^3}\,dt
+ -\int_0^R\frac{e^{-3ti}-3e^{-ti}-3ti+t^3}{t^3}\,dt\\
+&=\int_0^R\frac{e^{3ti}-3e^{ti}+3ti-t^3}{t^3}\,dt\\
+&=\int_0^R\frac{2i\sin3t+6ti-2t^3}{t^3}\,dt.
+\end{aligned}
+\]
+
+This shows that GPT would possibly give us the wrong suggestion if we ask
+it directly. What about analyzing the principle first and then asking for it in
+one single step?
+
+It then compared the structure of these two functions and gave a solution:using known identities:
+
+{\color{blue}
+``Euler's formula allows us to express sine functions in terms of exponentials,
+and similarly we use known trigonometric identities (like $\cos(2x)$) to express
+more complicated functions.''
+}
+
+Still nothing to find. But it provides us a key ideal: Euler's formula or
+trigonometric identities.
+
+Fail to obtain other useful information from GPT. I attempt to consider the
+reason on my own.
+
+If we construct a function, denoted as F(z), then for the real line:
+
+\newpage
+
+\[
+\begin{aligned}
+\int_{-R}^R F(z)\,dz
+&=\int_{-R}^0F(z)\,dz+\int_0^R F(z)\,dz\\
+&=\int_{-R}^0F(t)\,dt+\int_0^R F(t)\,dt\\
+&=\int_R^0F(-s)\cdot(-1)\,ds+\int_0^R F(t)\,dt\\
+&=\int_0^RF(-s)\,ds+\int_0^R F(t)\,dt\\
+&=\int_0^RF(-t)\,ds+\int_0^R F(t)\,dt\\
+&=\int_0^R\bigl(F(-t)+F(t)\bigr)\,dt.
+\end{aligned}
+\]
+
+Here we use $s=-t$, and we find that $g(t)=f(t)+f(-t)$ is an even function
+
+It is not hard to find that $\dfrac{\sin x}{x}$ is an odd function, while
+$\dfrac{(\sin x)^2}{x^2}$ an even function. So it is impossible to construct a function like
+$f(z)=\dfrac{e^{2zi}-1-2zi}{z^2}$ to solve the integral of $\dfrac{\sin x}{x}$. Therefore, we use Euler's
+formula to deal with it.
+
+Not too bad, $\dfrac{(\sin x)^3}{x^3}$ is also an odd function. But it need to change a little
+bit to approach the Euler's formula.
+
+\[
+\begin{aligned}
+\sin^3 t
+&=\left(\frac{e^{it}-e^{-it}}{2i}\right)^3\\
+&=-\frac1{8i}\left(e^{3it}-3e^{it}+3e^{-it}-e^{-3it}\right)\\
+&=-\frac1{8i}\left(e^{3it}-3e^{it}\right)
+  +\frac1{8i}\left(e^{-3it}-3e^{-it}\right)\\
+&=\frac1{8i}g(t)-\frac1{8i}g(-t).
+\end{aligned}
+\]
+
+Here $g(t)=\left(e^{3it}-3e^{it}\right)$, so we can construct a function as
+$F(z)=\dfrac{g(z)}{z^3}$ and we can check it on the real line.
+
+\newpage
+
+\[
+\begin{aligned}
+\int_{-R}^{R}F(z)\,dz
+&=\int_{-R}^{0}F(z)\,dz+\int_0^R F(z)\,dz\\
+&=\int_{-R}^{0}F(t)\,dt+\int_0^R F(t)\,dt\\
+&=\int_{-R}^{0}\frac{g(t)}{t^3}\,dt+\int_0^R\frac{g(t)}{t^3}\,dt\\
+&=\int_R^0\frac{g(-s)}{-s^3}\cdot(-1)\,ds+\int_0^R\frac{g(t)}{t^3}\,dt\\
+&=\int_0^R-\frac{g(-t)}{t^3}\,dt+\int_0^R\frac{g(t)}{t^3}\,dt\\
+&=\int_0^R\frac{g(t)-g(-t)}{t^3}\,dt\\
+&=8i\int_0^R\frac{(\sin t)^3}{t^3}\,dt.
+\end{aligned}
+\]
+
+Finally, we successfully find a function
+$F(z)=\dfrac{g(z)}{z^3}=-\left(\dfrac{e^{3it}-3e^{it}}{t^3}\right)$
+
+\section{Explore------to find a proper closed curve for cubic power term}
+
+Continuing with the answer that GPT gave,
+
+{\color{blue}
+``The function
+\[
+    f(z)=\frac{e^{2iz}-1-2iz}{z^2}
+\]
+has a pole at $z=0$, and we are interested in evaluating the integral around this
+pole.
+
+While the function
+\[
+    f(z)=\frac{e^{iz}}{z}
+\]
+is analytic except at $z=0$. This is crucial because we want to apply the residue
+theorem, which requires an analytic function over the contour.''
+}
+
+Since it is removable and not the pole here, I would still commend that it
+is a good answer, apprecaited! Because GPT lead us to the next step, build a
+porper simple closed curve by considering the singularities of each function.
+
+Let us look back to
+$F(z)=\dfrac{g(z)}{z^3}=-\left(\dfrac{e^{3iz}-3e^{iz}}{z^3}\right)$. It is not analytic at $z=0$
+by seeing its Taylor expansion. So this means we need to avoid ``touching'' $z=0$
+by using the same strategy as $\dfrac{e^{iz}}{z}$ did.
+
+Now, define the contour $\gamma$ consisting of four parts, similar with $e^{iz}/z$:
+
+\newpage
+
+\begin{align*}
+    \gamma_1(t)&=t,       & r&\le t\le R,\\
+    \gamma_2(t)&=Re^{it}, & 0&\le t\le\pi,\\
+    \gamma_3(t)&=t,       & -R&\le t\le-r,\\
+    \gamma_4(t)&=re^{it}, & 0&\le t\le\pi.
+\end{align*}
+
+By Cauchy-Goursat theorem, we have:
+\[
+    \oint_\gamma F(z)\,dz
+    =\int_{\gamma_1}F(z)\,dz+\int_{\gamma_2}F(z)\,dz
+    +\int_{\gamma_3}F(z)\,dz-\int_{\gamma_4}F(z)\,dz=0.
+\]
+
+Thus,
+\[
+\begin{aligned}
+0={}&\int_r^R-\left(\frac{e^{3it}-3e^{it}}{t^3}\right)\,dt\\
+&+\int_0^\pi-\frac{e^{3iRe^{it}}-3e^{iRe^{it}}}{R^3e^{3it}}
+  \cdot iRe^{it}\,dt\\
+&+\int_{-R}^{-r}-\left(\frac{e^{3it}-3e^{it}}{t^3}\right)\,dt\\
+&-\int_0^\pi-\frac{e^{3ire^{-it}}-3e^{ire^{-it}}}{r^3e^{3it}}
+  \cdot ire^{-it}\,dt.
+\end{aligned}
+\]
+
+Simplifying the integrals:
+\[
+\begin{aligned}
+0={}&8i\int_r^R\frac{(\sin t)^3}{t^3}\,dt
+-i\int_0^\pi\frac{e^{3iRe^{it}}-3e^{iRe^{it}}}{R^2e^{2it}}\,dt\\
+&+i\int_0^\pi\frac{e^{3ire^{-it}}-3e^{ire^{-it}}}{r^2e^{2it}}\,dt.
+\end{aligned}
+\]
+
+As $R\to\infty$,
+\[
+\begin{aligned}
+&\left|i\int_0^\pi\frac{e^{3iRe^{it}}-3e^{iRe^{it}}}{R^2e^{2it}}\,dt\right|\\
+&\quad=\int_0^\pi\left|\frac{e^{3iRe^{it}}-3e^{iRe^{it}}}{R^2e^{2it}}\right|\,dt\\
+&\le\int_0^\pi\left|\frac{e^{3iR(\cos t+i\sin t)}}{R^2}\right|\,dt
+ +\int_0^\pi\left|\frac{-3e^{iR(\cos t+i\sin t)}}{R^2}\right|\,dt\\
+&\le\int_0^\pi\frac{e^{-3R\sin t}}{R^2}\,dt
+ +\int_0^\pi\frac{-3e^{-R\sin t}}{R^2}\,dt\to0.
+\end{aligned}
+\]
+
+However, we may found it hard deal with
+$i\int_0^\pi\dfrac{e^{3ire^{-it}}-3e^{ire^{-it}}}{r^2e^{2it}}\,dt$
+by canceling the impact of $r^2$ from the denominator.
+
+We fail again! But don't give up now, let's turn back to the construction of
+the function F(z)
+
+\newpage
+
+\section{Explore------how to cancel the impact from the annoying $\frac1{r^2}$}
+
+\step{Step 1: Construct a proper Function $\gamma$}
+
+Back to $F(z)=\dfrac{g(z)}{z^3}$. If it is possible to construct a new $F(z)$ such that we
+would not consider the term of r, i.e. the integral of the small upper semicircle
+with radius r. That is, the new F(z) should be removable at z=0
+\[
+    \frac{e^{3zi}-3e^{zi}+p(z)}{z^3}\to\frac00
+    \quad\text{as }z\to0.
+\]
+
+This implies that the term of zero power is 2
+
+Takes derivatives to the denominator and the numerator, and we find
+\[
+    \frac{3ie^{3zi}-3ie^{zi}+\frac{d}{dx}p(z)}{3z^2}\to\frac00
+    \quad\text{as }z\to0.
+\]
+
+This implies that the term of power one is 0
+
+Takes derivatives to the denominator and the numerator again, and we find
+\[
+    \frac{-9e^{3zi}+3e^{zi}+\frac{d^2}{dx^2}p(z)}{6z}\to\frac00
+    \quad\text{as }z\to0.
+\]
+
+This implies that the term of power two is 3
+
+Therefore, $p(z)=3z^2+2$, with
+$F(z)=\dfrac{e^{3zi}-3e^{zi}+3z^2+2}{z^3}$
+
+\step{Step 2: Construct a closed contour $C$}
+
+Since $F(z)$ is analytic on $\mathbb{C}\setminus\{0\}$ with $z=0$ removable, we could mimic the
+closed curve as $\dfrac{\sin^2(t)}{t^2}$ did.
+
+The contour $C=L+\gamma$.
+\begin{align*}
+    L(t)&=t,      & -R&\le t\le R,\\
+    \gamma(t)&=Re^{it}, & 0&\le t\le\pi.
+\end{align*}
+
+\step{Step 3: Simplify the integral}
+
+By Cauchy-Goursat theorem:
+\[
+    \int_C F(z)\,dz=\int_L F(z)\,dz+\int_\gamma F(z)\,dz=0.
+\]
+
+By parametrically replacing $z$ with $t$, we obtain:
+
+\newpage
+
+\[
+\begin{aligned}
+0={}&\int_{-R}^{R}\frac{e^{3ti}-3e^{ti}+3t^2+2}{t^3}\,dt\\
+&+\int_0^\pi\frac{e^{3iRe^{it}}-3e^{iRe^{it}}+3R^2e^{2it}+2}{R^3e^{3it}}
+\cdot Rie^{it}\,dt\\
+={}&\int_{-R}^{0}\frac{e^{3ti}-3e^{ti}+3t^2+2}{t^3}\,dt
++\int_0^R\frac{e^{3ti}-3e^{ti}+3t^2+2}{t^3}\,dt\\
+&+i\int_0^\pi\frac{e^{3iRe^{it}}-3e^{iRe^{it}}+3R^2e^{2it}+2}{R^2e^{2it}}\,dt\\
+={}&\int_R^0\frac{e^{-3si}-3e^{-si}+3s^2+2}{-s^3}\cdot(-1)\,ds
++\int_0^R\frac{e^{3ti}-3e^{ti}+3t^2+2}{t^3}\,dt\\
+&+i\int_0^\pi\frac{e^{3iRe^{it}}-3e^{iRe^{it}}+3R^2e^{2it}+2}{R^2e^{2it}}\,dt
+\quad(\text{here }s=-t)\\
+={}&-\int_0^R\frac{e^{-3ti}-3e^{-ti}+3t^2+2}{t^3}\,dt
++\int_0^R\frac{e^{3ti}-3e^{ti}+3t^2+2}{t^3}\,dt\\
+&+i\int_0^\pi\frac{e^{3iRe^{it}}-3e^{iRe^{it}}+3R^2e^{2it}+2}{R^2e^{2it}}\,dt\\
+={}&-8i\int_r^R\frac{(\sin t)^3}{t^3}\,dt
++i\int_0^\pi\frac{e^{3iRe^{it}}-3e^{iRe^{it}}}{R^2e^{2it}}\,dt\\
+&+i\int_0^\pi\left(3+\frac{2}{R^2e^{2it}}\right)\,dt.
+\end{aligned}
+\]
+
+We consider the modulus of the second term,
+\[
+\left|i\int_0^\pi\frac{e^{3iRe^{it}}-3e^{iRe^{it}}}{R^2e^{2it}}\,dt\right|
+\le\frac1{R^2}\int_0^\pi\left(e^{-3R\sin t}+3e^{-R\sin t}\right)\,dt
+\to0\quad\text{as }R\to\infty.
+\]
+
+Meanwhile, the last term becomes:
+\[
+    i\int_0^\pi\left(3+\frac{2}{R^2e^{2it}}\right)\,dt
+    \to i\int_0^\pi3\,dt=3i\pi.
+\]
+
+\step{Step 4: Obtain the answer}
+
+Therefore,
+\[
+    0=-8i\int_r^R\frac{(\sin t)^3}{t^3}\,dt+0+3i\pi,
+\]
+and finally we obtain,
+\[
+    \int_r^R\frac{(\sin t)^3}{t^3}\,dt=\frac38.
+\]
+
+\end{document}
